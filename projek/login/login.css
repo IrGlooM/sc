@@ -1,0 +1,891 @@
+/*
+ * ==========================================
+ * CyberSec Login Page - Style Sheet
+ * Copyright © 2024 by GLooM
+ * All Rights Reserved
+ * Deep Cyber Security Theme
+ * ==========================================
+ */
+
+/* ========== RESET & VARIABLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #0a0a0a;
+    --dark: #121212;
+    --darker-gray: #1a1a1a;
+    --gray: #6b6b6b;
+    --light-gray: #9e9e9e;
+    --lighter-gray: #c7c7c7;
+    --accent: #7a7a7a;
+    --success: #4caf50;
+    --danger: #f44336;
+}
+
+/* ========== BODY & CANVAS ========== */
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--black);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    color: var(--lighter-gray);
+}
+
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.08;
+}
+
+/* ========== BACKGROUND ELEMENTS ========== */
+.bg-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(122, 122, 122, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(122, 122, 122, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridPulse 30s linear infinite;
+    z-index: 2;
+}
+
+@keyframes gridPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(122, 122, 122, 0.03) 2px,
+        rgba(122, 122, 122, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 3;
+    animation: scanMove 12s linear infinite;
+}
+
+@keyframes scanMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100vh); }
+}
+
+/* ========== CYBER CORNERS ========== */
+.cyber-corner {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    border-color: var(--gray);
+    opacity: 0.3;
+    z-index: 4;
+}
+
+.corner-tl {
+    top: 20px;
+    left: 20px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+}
+
+.corner-tr {
+    top: 20px;
+    right: 20px;
+    border-top: 2px solid;
+    border-right: 2px solid;
+}
+
+.corner-bl {
+    bottom: 20px;
+    left: 20px;
+    border-bottom: 2px solid;
+    border-left: 2px solid;
+}
+
+.corner-br {
+    bottom: 20px;
+    right: 20px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+}
+
+/* ========== HEXAGONS ========== */
+.hex-float {
+    position: fixed;
+    color: var(--gray);
+    opacity: 0.05;
+    z-index: 3;
+    animation: hexFloat 15s ease-in-out infinite;
+}
+
+.hex-1 {
+    width: 200px;
+    height: 200px;
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.hex-2 {
+    width: 150px;
+    height: 150px;
+    top: 60%;
+    right: 8%;
+    animation-delay: 3s;
+}
+
+.hex-3 {
+    width: 180px;
+    height: 180px;
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 6s;
+}
+
+.hex-float svg {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes hexFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.05;
+    }
+    50% {
+        transform: translateY(-30px) rotate(20deg);
+        opacity: 0.12;
+    }
+}
+
+/* ========== CIRCUIT PARTICLES ========== */
+.circuit-particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: var(--gray);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gray);
+    animation: particleMove 8s linear infinite;
+    opacity: 0;
+    z-index: 3;
+}
+
+.cp-1 { top: 20%; left: 10%; animation-delay: 0s; }
+.cp-2 { top: 40%; right: 15%; animation-delay: 1.3s; }
+.cp-3 { top: 60%; left: 25%; animation-delay: 2.6s; }
+.cp-4 { top: 80%; right: 20%; animation-delay: 3.9s; }
+.cp-5 { top: 30%; left: 70%; animation-delay: 5.2s; }
+.cp-6 { top: 70%; right: 30%; animation-delay: 6.5s; }
+
+@keyframes particleMove {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(1);
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-200px) scale(0.3);
+    }
+}
+
+/* ========== DATA STREAMS ========== */
+.data-stream {
+    position: fixed;
+    height: 1px;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        var(--gray) 30%, 
+        var(--gray) 70%, 
+        transparent
+    );
+    opacity: 0;
+    z-index: 3;
+    animation: streamFlow 6s ease-in-out infinite;
+}
+
+.stream-1 {
+    width: 300px;
+    top: 15%;
+    left: -300px;
+    animation-delay: 0s;
+}
+
+.stream-2 {
+    width: 250px;
+    top: 45%;
+    right: -250px;
+    animation-delay: 2s;
+}
+
+.stream-3 {
+    width: 200px;
+    top: 75%;
+    left: -200px;
+    animation-delay: 4s;
+}
+
+.stream-4 {
+    width: 280px;
+    top: 30%;
+    right: -280px;
+    animation-delay: 5s;
+}
+
+@keyframes streamFlow {
+    0% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+    50% {
+        opacity: 0.6;
+        box-shadow: 0 0 15px var(--gray);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100vw);
+    }
+}
+
+/* ========== LOGIN CONTAINER ========== */
+.login-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    animation: containerFadeIn 1.5s ease-out;
+}
+
+@keyframes containerFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== SYSTEM STATUS ========== */
+.system-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--light-gray);
+    animation: statusFade 1.5s ease-out 0.3s backwards;
+}
+
+@keyframes statusFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--success);
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+.status-text {
+    font-weight: 700;
+}
+
+.status-time {
+    opacity: 0.7;
+}
+
+/* ========== LOGIN BOX ========== */
+.login-box {
+    background: rgba(18, 18, 18, 0.85);
+    border: 1px solid var(--gray);
+    backdrop-filter: blur(10px);
+    position: relative;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 20px) 0,
+        100% 20px,
+        100% 100%,
+        20px 100%,
+        0 calc(100% - 20px)
+    );
+    padding: 45px 40px;
+    box-shadow: 
+        0 0 30px rgba(122, 122, 122, 0.1),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+    animation: boxGlow 3s ease-in-out infinite;
+}
+
+@keyframes boxGlow {
+    0%, 100% {
+        box-shadow: 
+            0 0 30px rgba(122, 122, 122, 0.1),
+            inset 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        box-shadow: 
+            0 0 40px rgba(122, 122, 122, 0.2),
+            inset 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* Corner Decorations */
+.login-box::before,
+.login-box::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-color: var(--light-gray);
+}
+
+.login-box::before {
+    top: 10px;
+    left: 10px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+}
+
+.login-box::after {
+    bottom: 10px;
+    right: 10px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+}
+
+/* ========== LOGIN HEADER ========== */
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.lock-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 20px;
+    color: var(--light-gray);
+    animation: lockPulse 3s ease-in-out infinite;
+}
+
+@keyframes lockPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px var(--gray));
+    }
+    50% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 15px var(--gray));
+    }
+}
+
+.lock-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.login-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--lighter-gray);
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+    position: relative;
+    text-shadow: 
+        0 0 10px rgba(158, 158, 158, 0.3),
+        0 0 20px rgba(158, 158, 158, 0.2);
+    animation: titleGlitch 8s infinite;
+}
+
+@keyframes titleGlitch {
+    0%, 95%, 100% { transform: translate(0); }
+    96% { transform: translate(-2px, 2px); }
+    97% { transform: translate(2px, -2px); }
+}
+
+.login-subtitle {
+    font-size: 0.95rem;
+    color: var(--gray);
+    letter-spacing: 3px;
+    font-weight: 300;
+}
+
+/* ========== FORM ELEMENTS ========== */
+.login-form {
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--light-gray);
+}
+
+.label-required {
+    color: var(--danger);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--gray);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.input-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.cyber-input {
+    width: 100%;
+    padding: 15px 15px 15px 50px;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid var(--gray);
+    color: var(--lighter-gray);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 10px) 0,
+        100% 10px,
+        100% 100%,
+        0 100%
+    );
+}
+
+.cyber-input::placeholder {
+    color: var(--gray);
+    opacity: 0.6;
+}
+
+.cyber-input:focus {
+    outline: none;
+    background: rgba(26, 26, 26, 0.9);
+    border-color: var(--light-gray);
+    box-shadow: 
+        0 0 15px rgba(158, 158, 158, 0.2),
+        inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-input:focus + .toggle-password,
+.cyber-input:focus ~ .input-border {
+    opacity: 1;
+}
+
+.input-border {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--light-gray), transparent);
+    transition: width 0.4s ease;
+    opacity: 0;
+}
+
+.cyber-input:focus ~ .input-border {
+    width: 100%;
+}
+
+/* Toggle Password */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+    transition: color 0.3s;
+    padding: 0;
+}
+
+.toggle-password:hover {
+    color: var(--light-gray);
+}
+
+.toggle-password svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ========== FORM OPTIONS ========== */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 0.85rem;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-container input[type="checkbox"] {
+    display: none;
+}
+
+.checkmark {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--gray);
+    position: relative;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
+}
+
+.checkmark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 8px;
+    height: 8px;
+    background: var(--light-gray);
+    transition: transform 0.3s;
+}
+
+.checkbox-container input[type="checkbox"]:checked + .checkmark {
+    border-color: var(--light-gray);
+    box-shadow: 0 0 10px rgba(158, 158, 158, 0.3);
+}
+
+.checkbox-container input[type="checkbox"]:checked + .checkmark::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.checkbox-label {
+    color: var(--light-gray);
+    letter-spacing: 1px;
+}
+
+.forgot-link {
+    color: var(--gray);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.forgot-link:hover {
+    color: var(--light-gray);
+}
+
+/* ========== LOGIN BUTTON ========== */
+.btn-login {
+    position: relative;
+    width: 100%;
+    padding: 18px;
+    background: transparent;
+    border: 2px solid var(--gray);
+    color: var(--light-gray);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    clip-path: polygon(
+        0 0,
+        calc(100% - 15px) 0,
+        100% 15px,
+        100% 100%,
+        15px 100%,
+        0 calc(100% - 15px)
+    );
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-glitch {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    z-index: 1;
+}
+
+.btn-scanning {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(158, 158, 158, 0.3),
+        transparent
+    );
+    z-index: 0;
+    transition: left 0.6s;
+}
+
+.btn-login:hover .btn-scanning {
+    left: 100%;
+}
+
+.btn-login:hover {
+    border-color: var(--light-gray);
+    box-shadow: 
+        0 0 20px rgba(158, 158, 158, 0.4),
+        inset 0 0 20px rgba(158, 158, 158, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+/* ========== LOADING BAR ========== */
+.loading-bar {
+    display: none;
+    margin-top: 20px;
+    position: relative;
+    height: 30px;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid var(--gray);
+    overflow: hidden;
+}
+
+.loading-bar.active {
+    display: block;
+}
+
+.loading-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--light-gray),
+        transparent
+    );
+    animation: loadingProgress 2s ease-in-out forwards;
+}
+
+@keyframes loadingProgress {
+    0% { width: 0; }
+    100% { width: 100%; }
+}
+
+.loading-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--lighter-gray);
+    z-index: 1;
+}
+
+/* ========== LOGIN FOOTER ========== */
+.login-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(107, 107, 107, 0.3);
+}
+
+.footer-text {
+    font-size: 0.8rem;
+    color: var(--gray);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.encrypted-icon {
+    font-size: 1rem;
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* ========== SECURITY BADGE ========== */
+.security-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    animation: badgeFade 1.5s ease-out 0.8s backwards;
+}
+
+@keyframes badgeFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.badge-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gray), transparent);
+}
+
+.badge-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--gray);
+}
+
+/* ========== FOOTER COPYRIGHT ========== */
+.footer {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 100;
+}
+
+.footer p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    color: var(--gray);
+    letter-spacing: 1.5px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.footer p:hover {
+    opacity: 1;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .login-container {
+        max-width: 90%;
+    }
+    
+    .login-box {
+        padding: 35px 25px;
+    }
+    
+    .login-title {
+        font-size: 1.8rem;
+        letter-spacing: 4px;
+    }
+    
+    .cyber-corner {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .system-status {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-title {
+        font-size: 1.5rem;
+        letter-spacing: 3px;
+    }
+    
+    .login-subtitle {
+        font-size: 0.85rem;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}

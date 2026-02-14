@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CyberSec by GLooM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login/login.css">
+</head>
+<body>
+    <!-- Background Matrix Effect -->
+    <canvas id="matrix-canvas"></canvas>
+    
+    <!-- Background Elements -->
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+    
+    <!-- Cyber Decorations -->
+    <div class="cyber-corner corner-tl"></div>
+    <div class="cyber-corner corner-tr"></div>
+    <div class="cyber-corner corner-bl"></div>
+    <div class="cyber-corner corner-br"></div>
+    
+    <!-- Floating Hexagons -->
+    <div class="hex-float hex-1">
+        <svg viewBox="0 0 100 100">
+            <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" 
+                     fill="none" stroke="currentColor" stroke-width="0.5"/>
+            <polygon points="50,15 85,32.5 85,67.5 50,85 15,67.5 15,32.5" 
+                     fill="none" stroke="currentColor" stroke-width="0.5"/>
+        </svg>
+    </div>
+    <div class="hex-float hex-2">
+        <svg viewBox="0 0 100 100">
+            <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" 
+                     fill="none" stroke="currentColor" stroke-width="0.5"/>
+        </svg>
+    </div>
+    <div class="hex-float hex-3">
+        <svg viewBox="0 0 100 100">
+            <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" 
+                     fill="none" stroke="currentColor" stroke-width="0.5"/>
+        </svg>
+    </div>
+    
+    <!-- Circuit Particles -->
+    <div class="circuit-particle cp-1"></div>
+    <div class="circuit-particle cp-2"></div>
+    <div class="circuit-particle cp-3"></div>
+    <div class="circuit-particle cp-4"></div>
+    <div class="circuit-particle cp-5"></div>
+    <div class="circuit-particle cp-6"></div>
+    
+    <!-- Data Stream Lines -->
+    <div class="data-stream stream-1"></div>
+    <div class="data-stream stream-2"></div>
+    <div class="data-stream stream-3"></div>
+    <div class="data-stream stream-4"></div>
+    
+    <!-- Main Login Container -->
+    <main class="login-container">
+        <!-- System Status -->
+        <div class="system-status">
+            <span class="status-indicator"></span>
+            <span class="status-text">SYSTEM ONLINE</span>
+            <span class="status-time" id="system-time"></span>
+        </div>
+        
+        <!-- Login Box -->
+        <div class="login-box">
+            <!-- Header -->
+            <div class="login-header">
+                <div class="lock-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h1 class="login-title" data-text="SECURE ACCESS">SECURE ACCESS</h1>
+                <p class="login-subtitle">Authentication Required</p>
+            </div>
+            
+            <!-- Login Form -->
+            <form class="login-form" id="loginForm">
+                <!-- Username Field -->
+                <div class="input-group">
+                    <label for="username" class="input-label">
+                        <span class="label-text">USERNAME</span>
+                        <span class="label-required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </span>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            class="cyber-input" 
+                            placeholder="Enter username"
+                            autocomplete="off"
+                            required
+                        >
+                        <span class="input-border"></span>
+                    </div>
+                </div>
+                
+                <!-- Password Field -->
+                <div class="input-group">
+                    <label for="password" class="input-label">
+                        <span class="label-text">PASSWORD</span>
+                        <span class="label-required">*</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </span>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="cyber-input" 
+                            placeholder="Enter password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="eye-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                        <span class="input-border"></span>
+                    </div>
+                </div>
+                
+                <!-- Remember Me & Forgot Password -->
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        <span class="checkbox-label">Remember Me</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                
+                <!-- Login Button -->
+                <button type="submit" class="btn-login">
+                    <span class="btn-text">INITIALIZE ACCESS</span>
+                    <span class="btn-glitch" data-text="INITIALIZE ACCESS">INITIALIZE ACCESS</span>
+                    <span class="btn-scanning"></span>
+                </button>
+                
+                <!-- Loading Indicator -->
+                <div class="loading-bar" id="loadingBar">
+                    <div class="loading-progress"></div>
+                    <span class="loading-text">AUTHENTICATING...</span>
+                </div>
+            </form>
+            
+            <!-- Footer Info -->
+            <div class="login-footer">
+                <p class="footer-text">
+                    <span class="encrypted-icon">🔒</span>
+                    End-to-End Encrypted Connection
+                </p>
+            </div>
+        </div>
+        
+        <!-- Security Badge -->
+        <div class="security-badge">
+            <div class="badge-line"></div>
+            <span class="badge-text">MILITARY-GRADE ENCRYPTION</span>
+            <div class="badge-line"></div>
+        </div>
+    </main>
+    
+    <!-- Copyright -->
+    <footer class="footer">
+        <p>© 2024 Copyright by GLooM | CyberSec Authentication System</p>
+    </footer>
+    
+    <script src="login/login.js"></script>
+</body>
+</html>
